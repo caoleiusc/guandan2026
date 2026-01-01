@@ -1,0 +1,23 @@
+.accumulative-top-panel {
+    width: 100%;
+    /* Remove fixed height to show all content */
+    /* height: 160px; */
+    display: flex;
+    flex-direction: column;
+    /* overflow-y: auto; Remove scroll */
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.accumulative-top-panel .label {
+    text-align: center;
+    color: #eab308;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}

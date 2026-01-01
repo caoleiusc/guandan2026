@@ -1,0 +1,65 @@
+/* --- New Styles for Horizontal Flow History --- */
+
+.history-round-block {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.2);
+    margin-bottom: 4px;
+}
+
+.round-label {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.round-moves-container {
+    display: flex;
+    flex-wrap: wrap;
+    /* Key: Wrap to next line if full */
+    gap: 12px;
+    align-items: center;
+}
+
+.history-move-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    /* Don't break inside an item */
+}
+
+.move-player {
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-right: 2px;
+}
+
+.pass-text-inline {
+    color: #777;
+    font-style: italic;
+    font-size: 0.8rem;
+}
+
+.move-content-inline {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.move-cards-text {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+}
+
+.empty-history {
+    padding: 20px;
+    text-align: center;
+    color: #666;
+}

@@ -1,0 +1,57 @@
+/* New Layout for 3-component architecture */
+.game-interface-v2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center all children */
+    min-height: 100vh;
+    padding: 10px;
+    gap: 10px;
+    padding-bottom: 40px;
+}
+
+/* Consistent width for all three main components */
+.game-interface-v2>* {
+    width: 100%;
+    max-width: 1400px;
+    padding: 0 20px;
+    /* Consistent padding */
+    box-sizing: border-box;
+    /* Include padding in width calculation */
+}
+
+/* ... */
+.app-container {
+    min-height: 100vh;
+    overflow: visible;
+    /* Let body handle scroll */
+}
+
+.bottom-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto;
+    box-sizing: border-box;
+    /* Reduce width to match accumulative-grid by subtracting avatar widths */
+    width: calc(100% - 164px);
+    /* 82px * 2 for left and right avatars */
+}
+
+.game-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 5px;
+    align-items: center;
+}
+
+.action-btn.warning {
+    background: #f59e0b;
+}
+
+/* Override previous styles if needed */
+.app-container {
+    overflow-y: auto;
+    /* Enable scroll */
+    background: transparent;
+}

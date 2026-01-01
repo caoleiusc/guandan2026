@@ -1,0 +1,421 @@
+@import './App_new.css';
+
+:root {
+  --bg-dark: #0f172a;
+  --bg-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --accent-primary: #eab308;
+  /* Gold */
+  --accent-secondary: #dc2626;
+  /* Red */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --font-main: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  min-height: 100vh;
+  /* Changed from height: 100vh */
+  width: 100vw;
+  /* display: flex; -> remove centering lock if scrolling needed */
+  /* justify-content: center; */
+  /* align-items: center; */
+  overflow-y: auto;
+  /* Force scrollbar */
+}
+
+
+.app-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel-sm {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* Lobby Styles */
+.lobby-container {
+  max-width: 480px;
+  margin: 10vh auto;
+  padding: 3rem;
+  text-align: center;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.title {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(to right, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.chinese {
+  color: var(--accent-secondary);
+  -webkit-background-clip: unset;
+  background: none;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s;
+  box-sizing: border-box;
+}
+
+input:focus {
+  border-color: var(--accent-primary);
+  outline: none;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.role-selector {
+  display: flex;
+  gap: 10px;
+}
+
+.role-selector button {
+  flex: 1;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.role-selector button.active {
+  background: var(--accent-primary);
+  color: #000;
+  border-color: var(--accent-primary);
+  font-weight: bold;
+}
+
+.join-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent-secondary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.join-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* Game Interface */
+.game-interface {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-bar {
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.room-badge,
+.user-badge {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.leave-btn {
+  background: transparent;
+  border: 1px solid var(--accent-secondary);
+  color: var(--accent-secondary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.main-arena {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+  position: relative;
+}
+
+.opponents-row,
+.middle-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.middle-row {
+  justify-content: space-between;
+  flex: 1;
+  padding: 2rem 0;
+}
+
+.player-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar-placeholder {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 2px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.table-center {
+  width: 400px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.player-self {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.my-hand {
+  display: flex;
+  gap: -40px;
+  /* Overlap cards */
+  height: 120px;
+}
+
+.card-mockup {
+  width: 80px;
+  height: 110px;
+  background: white;
+  border-radius: 8px;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.5rem;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
+  margin-right: -40px;
+  /* Overlap */
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.card-mockup:hover {
+  transform: translateY(-20px);
+  z-index: 10;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+}
+
+.action-btn {
+  padding: 10px 24px;
+  border-radius: 20px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.primary {
+  background: var(--accent-primary);
+  color: #1a1a1a;
+}
+
+.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid var(--glass-border);
+}
+
+.action-btn:disabled {
+  background: #334155;
+  /* Slate-700, a dark grey */
+  color: #94a3b8;
+  /* Slate-400, a lighter grey for text */
+  border-color: #334155;
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.8;
+}
+
+.spectator-panel {
+  position: absolute;
+  top: 80px;
+  right: 20px;
+  width: 200px;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+/* Joker Buttons Inline */
+.joker-btn {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.joker-btn.small {
+  color: #fca5a5;
+  /* Light Redish/Orange fallback or just default */
+  color: #fcd34d;
+  /* Amber 300 */
+  border-color: #fcd34d;
+}
+
+.joker-btn.big {
+  color: #f87171;
+  /* Red 400 */
+  border-color: #f87171;
+}
+
+.joker-btn.small.active {
+  background: #fcd34d;
+  color: #1a1a1a;
+  box-shadow: 0 0 10px rgba(252, 211, 77, 0.5);
+}
+
+.joker-btn.big.active {
+  background: #f87171;
+  color: white;
+  box-shadow: 0 0 10px rgba(248, 113, 113, 0.5);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Additions for gameplay interaction */
+.card-mockup.selected {
+  transform: translateY(-25px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+  z-index: 20;
+}
+
+.active-turn .avatar-placeholder {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 20px rgba(234, 179, 8, 0.5);
+  animation: pulse 2s infinite;
+}
+
+.card-mini {
+  display: inline-block;
+  background: white;
+  padding: 4px;
+  border-radius: 4px;
+  margin: 0 2px;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  min-width: 24px;
+}
+
+.last-move-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.move-info {
+  width: 100%;
+  color: var(--accent-primary);
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(234, 179, 8, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(234, 179, 8, 0);
+  }
+}

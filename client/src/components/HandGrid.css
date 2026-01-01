@@ -1,0 +1,276 @@
+/* Table Layout for Hand */
+.hand-grid-container {
+    overflow-x: auto;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.hand-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    overflow: hidden;
+    user-select: none;
+    table-layout: auto;
+    /* Allow cells to size naturally */
+}
+
+/* Headers */
+.col-header {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.8rem;
+    padding: 5px 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Suit column header */
+.suit-header {
+    text-align: center;
+    vertical-align: middle;
+    font-weight: bold;
+    font-size: 1.2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 40px;
+}
+
+.grid-cell {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    padding: 0;
+}
+
+.suit-S,
+.suit-C {
+    color: #f8fafc;
+    text-shadow: 0 1px 2px black;
+}
+
+/* White/Black for Spades/Clubs */
+.suit-H,
+.suit-D {
+    color: #ef4444;
+    text-shadow: 0 1px 2px black;
+}
+
+/* Diagonal Split using CSS gradients or clip-path */
+.triangle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transition: all 0.2s;
+}
+
+.triangle.top-left {
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    background-color: transparent;
+    z-index: 1;
+}
+
+.triangle.bottom-right {
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    background-color: transparent;
+    z-index: 1;
+}
+
+/* Active/Selected states */
+.triangle.top-left.has-card {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.triangle.bottom-right.has-card {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.triangle.top-left.selected {
+    background-color: #eab308;
+    /* Yellow */
+}
+
+.triangle.bottom-right.selected {
+    background-color: #eab308;
+}
+
+/* Special shadow column */
+.col-1 {
+    /* border-left: 2px solid #eab308; */
+    /* Since it is a table cell with collapsed borders, standard border applies. 
+       If we want to highlight it as special: */
+    border-right: 2px solid #eab308;
+    /* Maybe separate 1 from 2? User didn't specify, but existing had border-left. */
+}
+
+/* Actually, existing code had border-left on col-1. 
+   If 1 is the first column after Suit, border-left makes it distinct from Suit.
+*/
+.col-1 {
+    border-left: 2px solid #eab308 !important;
+}
+
+
+/* Special Rank Highlight */
+.triangle.has-card.is-special {
+    background-color: #fca5a5;
+    /* Light Red */
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Wild Card (Red Heart Special Rank) */
+.triangle.has-card.is-wild {
+    background-color: #b91c1c;
+    /* Dark Red */
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.special-rank-cell {
+    border: 1px solid rgba(234, 179, 8, 0.5) !important;
+}
+
+/* Special Rank Selection Override */
+/* User Request: Keep Red Background, Add Yellow Border/Highlight */
+.triangle.has-card.is-special.selected,
+.triangle.has-card.is-wild.selected {
+    /* Do NOT override background to yellow. Keep it inherited from is-special/is-wild (Red) */
+    /* background-color: #eab308; removed */
+
+    /* Use drop-shadow to create a "border" effect around the triangle shape */
+    filter: drop-shadow(0 0 3px #eab308) drop-shadow(0 0 2px #eab308);
+
+    /* Ensure z-index is high */
+    z-index: 20;
+}
+
+/* Jokers */
+.joker-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.joker-card {
+    padding: 8px 20px;
+    border: 3px solid #eab308;
+    /* Thicker border */
+    /* Highlight frame as requested */
+    border-radius: 8px;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.7);
+    color: #eab308;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+    transition: all 0.3s;
+}
+
+.joker-card.selected {
+    background: #eab308;
+    color: black;
+    box-shadow: 0 0 25px rgba(234, 179, 8, 0.8);
+    transform: translateY(-5px);
+}
+
+/* Joker Statistics Row Styles */
+.grid-header-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 5px 15px;
+    background: rgba(0, 0, 0, 0.4);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: none;
+}
+
+.joker-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.joker-stat-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-right: 5px;
+}
+
+.stat-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.stat-dot.small.active {
+    background: #eab308;
+    /* Yellow/Orange for Little Joker */
+    box-shadow: 0 0 10px rgba(234, 179, 8, 0.6), inset 0 0 3px rgba(255, 255, 255, 0.5);
+    border-color: #fef08a;
+}
+
+.stat-dot.big.active {
+    background: #ef4444;
+    /* Red for Big Joker */
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.6), inset 0 0 3px rgba(255, 255, 255, 0.5);
+    border-color: #fecaca;
+}
+
+.empty-rank {
+    background: rgba(255, 255, 255, 0.05);
+    cursor: default;
+}
+
+/* Totals */
+.row-total {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 40px;
+}
+
+.col-total {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding: 5px 0;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.total-row .col-header {
+    font-weight: bold;
+    color: #eab308;
+    /* Highlight "Total" label */
+}
+
+.grand-total {
+    text-align: center;
+    color: #eab308;
+    font-size: 1rem;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}

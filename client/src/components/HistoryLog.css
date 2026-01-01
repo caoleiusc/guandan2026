@@ -1,0 +1,208 @@
+.history-log {
+    width: 100%;
+    /* Fill the container in TableBoard */
+    height: 240px;
+    /* Show approx 6 lines */
+    flex-shrink: 0;
+    overflow-y: scroll;
+    /* Always show scrollbar track */
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom scrollbar styling (always visible track) */
+.history-log::-webkit-scrollbar {
+    width: 8px;
+}
+
+.history-log::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.history-log::-webkit-scrollbar-thumb {
+    background: rgba(234, 179, 8, 0.4);
+    border-radius: 4px;
+}
+
+.history-log::-webkit-scrollbar-thumb:hover {
+    background: rgba(234, 179, 8, 0.6);
+}
+
+.log-header {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr 1fr 1fr;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #eab308;
+    /* Bright yellow for header for better visibility */
+    padding: 0;
+    /* Remove padding to let border-right fill high */
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    /* Much brighter */
+    position: sticky;
+    top: 0;
+    background: rgba(15, 23, 42, 0.95);
+    /* Deeper blue-gray for better contrast */
+    z-index: 5;
+}
+
+.log-header>div {
+    padding: 5px 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+    /* Stronger vertical lines */
+}
+
+.log-header .round-col {
+    color: #aaa;
+}
+
+.log-header>div:last-child {
+    border-right: none;
+}
+
+.log-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.log-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr 1fr 1fr;
+    padding: 0;
+    /* Remove padding to let cells fill height and show vertical lines */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(30, 41, 59, 0.4);
+}
+
+.log-row:nth-child(even) {
+    background: rgba(30, 41, 59, 0.6);
+}
+
+.log-cell {
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 4px;
+    min-height: 28px;
+    /* Slightly taller for badges */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+    /* Clearer white vertical lines */
+}
+
+.log-cell.round-cell {
+    color: #64748b;
+    font-family: monospace;
+}
+
+.log-cell:last-child {
+    border-right: none;
+}
+
+.pass-text {
+    color: #777;
+    font-style: italic;
+    font-size: 0.75rem;
+}
+
+/* --- New Styles for Rich History Items --- */
+
+.history-move-content {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    justify-content: center;
+}
+
+.pattern-badge {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.badge-default {
+    background: #64748b;
+}
+
+.badge-single {
+    background: #475569;
+}
+
+.badge-pair {
+    background: #3b82f6;
+}
+
+.badge-triple {
+    background: #0ea5e9;
+}
+
+.badge-fullhouse {
+    background: #8b5cf6;
+}
+
+.badge-straight {
+    background: #10b981;
+}
+
+.badge-连对 {
+    background: #059669;
+}
+
+.badge-steelplate {
+    background: #d946ef;
+    border: 1px solid #f0abfc;
+}
+
+.badge-bomb {
+    background: #ef4444;
+    border: 1px solid #fca5a5;
+}
+
+.badge-straightflush {
+    background: #f59e0b;
+    border: 1px solid #fcd34d;
+}
+
+.badge-skybomb {
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    border: 1px solid #fff;
+}
+
+.history-cards-text {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #e2e8f0;
+    font-size: 0.85rem;
+}
+
+/* New Round Separator */
+.log-row.new-round {
+    margin-top: 10px;
+    position: relative;
+}
+
+.round-separator {
+    grid-column: 1 / -1;
+    height: 1px;
+    background: repeating-linear-gradient(to right,
+            transparent,
+            transparent 5px,
+            rgba(255, 255, 255, 0.2) 5px,
+            rgba(255, 255, 255, 0.2) 10px);
+    margin-bottom: 5px;
+    width: 100%;
+}
+
+.empty-row .log-cell {
+    min-height: 28px;
+}
